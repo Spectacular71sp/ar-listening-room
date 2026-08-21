@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hafrikplay × A&R Listening Room | Artist Submission Portal</title>
+  <meta name="description"
+    content="Submit your music for the A&R Listening Room Season Two. Upload your tracks, generate your unique Hafrikplay link, and share it with reviewers.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome Icons for modern UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script type="module" crossorigin src="/ar-listening-room/assets/index-WaPtoYus.js"></script>
+  <link rel="stylesheet" crossorigin href="/ar-listening-room/assets/index-5CG70iwz.css">
+</head>
+
+<body>
+
+  <!-- Header Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-group">
+        <span class="logo-hp"><i class="fa-solid fa-play-circle"></i> Hafrikplay</span>
+        <span class="logo-divider">×</span>
+        <span class="logo-ar">A&R LISTENING ROOM</span>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span> Season Two Integration
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- 1. LANDING/INFO VIEW -->
+    <section id="view-landing" class="view-section active">
+      <div class="hero-card">
+        <div class="hero-image-container">
+          <img src="/ar-listening-room/assets/ar_listening_room_banner-ssLre1To.jpg" alt="Hafrikplay × A&R Listening Room Banner"
+            class="hero-banner-img">
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+          <h1 class="hero-title">Your Gateway to the A&R Listening Room</h1>
+          <p class="hero-subtitle">
+            Hafrikplay has partnered with A&R Listening Room Season Two to streamline your application. Upload your
+            music, generate a secure listening link, and submit it for selection.
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary btn-glow nav-btn" data-target="auth" id="start-journey-btn">
+              <i class="fa-solid fa-bolt"></i> Get Started
+            </button>
+            <a href="#how-it-works" class="btn btn-secondary">
+              <i class="fa-solid fa-circle-info"></i> How it Works
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- How it Works section -->
+      <div id="how-it-works" class="section-container">
+        <h2 class="section-title text-center">Submission Journey</h2>
+        <div class="journey-flow">
+          <div class="journey-step done">
+            <div class="step-num">1</div>
+            <h3>Start Application</h3>
+            <p>Begin your entry on anrlisteningroom.com</p>
+          </div>
+          <div class="journey-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+          <div class="journey-step active">
+            <div class="step-num">2</div>
+            <h3>Setup Account</h3>
+            <p>Create or sign in to your Hafrikplay account</p>
+          </div>
+          <div class="journey-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+          <div class="journey-step">
+            <div class="step-num">3</div>
+            <h3>Upload Song</h3>
+            <p>Submit track files and add metadata</p>
+          </div>
+          <div class="journey-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+          <div class="journey-step">
+            <div class="step-num">4</div>
+            <h3>Copy Link</h3>
+            <p>Generate & copy unique Hafrikplay track link</p>
+          </div>
+          <div class="journey-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+          <div class="journey-step">
+            <div class="step-num">5</div>
+            <h3>Submit</h3>
+            <p>Paste track link back into the A&R application</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>100% Artist Ownership</h3>
+            <p>You retain full rights and ownership of your music. Hafrikplay provides only a secure listening portal
+              for the A&R panel.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-key"></i></div>
+            <h3>Authorized Reviewer Access</h3>
+            <p>Only verified A&R reviewers can listen to your submission. Keep your private tracks hidden from the
+              public eye.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <h3>Seamless Integration</h3>
+            <p>Direct integration with the A&R application dashboard. Immediate track playback with zero buffering.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-calendar-day"></i></div>
+            <h3>90-Day Link Retention</h3>
+            <p>Track links remain active for exactly 90 days to cover evaluation cycles, after which files are securely purged.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AUTHENTICATION VIEW -->
+    <section id="view-auth" class="view-section">
+      <div class="auth-card glass-panel">
+        <div class="auth-tabs">
+          <button class="auth-tab-btn active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+          <button class="auth-tab-btn" id="tab-register" onclick="switchAuthTab('register')">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login" class="auth-form active" onsubmit="handleAuth(event, 'login')">
+          <div class="form-header">
+            <h2>Welcome Back</h2>
+            <p>Sign in to your Hafrikplay account to continue your A&R submission</p>
+          </div>
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="login-email" required placeholder="name@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="login-password" required placeholder="••••••••">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In & Continue <i
+              class="fa-solid fa-arrow-right"></i></button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" class="auth-form" onsubmit="handleAuth(event, 'register')">
+          <div class="form-header">
+            <h2>Artist Registration</h2>
+            <p>Create your Hafrikplay profile to upload music for A&R evaluation</p>
+          </div>
+          <div class="form-group">
+            <label for="register-name">Full Name</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" id="register-name" required placeholder="John Doe">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="register-stage">Stage / Artist Name</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-microphone"></i>
+              <input type="text" id="register-stage" required placeholder="DJ Storm">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="register-email">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="register-email" required placeholder="artist@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="register-password">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="register-password" required placeholder="Create a strong password">
+            </div>
+          </div>
+          <div class="form-checkbox">
+            <input type="checkbox" id="register-agree" required>
+            <label for="register-agree">I agree to Hafrikplay's Terms of Service and confirm I own all rights to the
+              uploaded music.</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account <i
+              class="fa-solid fa-arrow-right"></i></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. UPLOAD VIEW -->
+    <section id="view-upload" class="view-section">
+      <div class="upload-container glass-panel">
+        <div class="upload-header">
+          <h2>Upload Your Submission Track</h2>
+          <p>Please upload your primary song. This track will be heard by the A&R Listening Room panel.</p>
+        </div>
+
+        <div class="upload-grid">
+          <!-- Left Panel: Drag & Drop -->
+          <div class="upload-drop-zone" id="drop-zone">
+            <input type="file" id="file-input" accept="audio/mp3,audio/wav,audio/mpeg,audio/x-m4a,audio/m4a"
+              class="hidden-file-input">
+            <div class="drop-zone-content" id="drop-zone-prompt">
+              <div class="upload-icon-circle">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+              <h3>Drag & drop your song here</h3>
+              <p class="drop-subtitle">or click to browse your local files</p>
+              <div class="file-limits">
+                <span>MP3, WAV, or M4A</span>
+                <span>Max File Size: 50MB</span>
+              </div>
+            </div>
+            <div class="drop-zone-content hidden" id="drop-zone-file">
+              <div class="file-icon-circle">
+                <i class="fa-regular fa-file-audio"></i>
+              </div>
+              <h3 id="selected-file-name">song-file.mp3</h3>
+              <p id="selected-file-size" class="file-size-info">4.2 MB</p>
+              <button class="btn btn-sm btn-secondary" id="change-file-btn">
+                <i class="fa-solid fa-rotate"></i> Change File
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Panel: Metadata Form -->
+          <form id="form-upload-meta" class="upload-meta-form" onsubmit="startUploadSimulation(event)">
+            <div class="form-group">
+              <label for="track-title">Song Title *</label>
+              <input type="text" id="track-title" required placeholder="e.g., Midnight Vibes">
+            </div>
+            <div class="form-group">
+              <label for="artist-name">Artist Name *</label>
+              <input type="text" id="artist-name" required placeholder="e.g., DJ Storm">
+            </div>
+            <div class="form-group">
+              <label for="track-genre">Genre</label>
+              <select id="track-genre">
+                <option value="Afrobeats">Afrobeats</option>
+                <option value="Amapiano">Amapiano</option>
+                <option value="Hip Hop">Hip Hop</option>
+                <option value="R&B">R&B</option>
+                <option value="Pop">Pop</option>
+                <option value="Reggae/Dancehall">Reggae/Dancehall</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="track-desc">About this track (optional)</label>
+              <textarea id="track-desc" rows="3"
+                placeholder="Briefly describe the inspiration or message behind this song..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-glow" id="upload-submit-btn" disabled>
+              <i class="fa-solid fa-cloud-arrow-up"></i> Upload Track & Generate Link
+            </button>
+          </form>
+        </div>
+
+        <!-- Simulated Progress Bar Modal/Overlay -->
+        <div id="upload-progress-overlay" class="upload-overlay hidden">
+          <div class="progress-card glass-panel">
+            <div class="progress-spinner-container">
+              <div class="spinner"></div>
+              <div class="progress-icon"><i class="fa-solid fa-music"></i></div>
+            </div>
+            <h3 id="progress-status-title">Uploading track...</h3>
+            <p id="progress-status-desc">Transmitting audio components to Hafrikplay storage.</p>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+            <span class="progress-percentage" id="progress-percent">0%</span>
+            <div class="progress-logs" id="progress-logs">
+              <div>[SYSTEM] Initiating transmission...</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. SUCCESS VIEW -->
+    <section id="view-success" class="view-section">
+      <div class="success-container glass-panel text-center">
+        <div class="success-badge">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h2>Upload Completed Successfully!</h2>
+        <p class="success-intro">Your track has been processed. Below is your dedicated, secure track link for the A&R
+          Listening Room.</p>
+
+        <!-- The Generated Link Box -->
+        <div class="link-card">
+          <div class="link-label">Your Unique Hafrikplay Track Link:</div>
+          <div class="link-value-container">
+            <span class="link-value" id="generated-link-text">https://hafrikplay.com/track/AR-81X29</span>
+            <button class="btn-copy" id="btn-copy-link" onclick="copyTrackLink()">
+              <i class="fa-regular fa-copy"></i> <span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Immediate Instructions Alert -->
+        <div class="alert alert-important">
+          <div class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="alert-content">
+            <strong>CRITICAL NEXT STEP:</strong> Copy the track link above, return to your <strong>A&R Listening Room
+              Application Tab</strong>, and paste it into the <em>"Best song or private listening link"</em> field to
+            complete your application.
+          </div>
+        </div>
+
+        <!-- Custom Audio Preview Deck -->
+        <div class="preview-deck glass-panel text-left">
+          <div class="deck-title"><i class="fa-solid fa-circle-nodes text-cyan"></i> Audio Quality Preview</div>
+          <div class="player-body">
+            <div class="player-vinyl">
+              <img src="/ar-listening-room/assets/ar_listening_room_banner-ssLre1To.jpg" alt="Vinyl record cover" class="vinyl-disc" id="vinyl-disc">
+              <div class="vinyl-center"></div>
+            </div>
+            <div class="player-controls-container">
+              <div class="player-meta">
+                <h3 id="preview-song-title">Midnight Vibes</h3>
+                <p id="preview-artist-name">DJ Storm</p>
+              </div>
+
+              <!-- Web Audio API / CSS animated visualizer bars -->
+              <div class="player-visualizer" id="visualizer-container">
+                <span class="v-bar"></span>
+                <span class="v-bar"></span>
+                <span class="v-bar"></span>
+                <span class="v-bar"></span>
+                <span class="v-bar"></span>
+                <span class="v-bar"></span>
+                <span class="v-bar"></span>
+                <span class="v-bar"></span>
+                <span class="v-bar"></span>
+                <span class="v-bar"></span>
+                <span class="v-bar"></span>
+                <span class="v-bar"></span>
+              </div>
+
+              <div class="player-controls">
+                <button class="player-btn" id="player-btn-play" onclick="togglePreviewPlayback()">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <div class="player-scrub-container">
+                  <span class="time-label" id="player-time-current">0:00</span>
+                  <input type="range" class="player-slider" id="player-scrub" min="0" max="100" value="0"
+                    oninput="handleScrub(this.value)">
+                  <span class="time-label" id="player-time-duration">3:14</span>
+                </div>
+                <div class="player-volume-group">
+                  <i class="fa-solid fa-volume-high volume-icon" onclick="mutePlayback()"></i>
+                  <input type="range" class="player-slider volume-slider" id="player-volume" min="0" max="100"
+                    value="80" oninput="changeVolume(this.value)">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="success-actions">
+          <button class="btn btn-secondary" onclick="simulateReviewerNavigation()">
+            <i class="fa-solid fa-eye"></i> View as A&R Reviewer
+          </button>
+          <button class="btn btn-primary" onclick="window.open('https://anrlisteningroom.com', '_blank')">
+            Return to A&R Application <i class="fa-solid fa-up-right-from-square"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REVIEWER PREVIEW VIEW -->
+    <section id="view-reviewer" class="view-section">
+      <div class="reviewer-container glass-panel">
+        <div class="reviewer-header">
+          <div class="badge-row">
+            <span class="badge badge-purple"><i class="fa-solid fa-circle-check"></i> Verified Submission</span>
+            <span class="badge badge-dark">A&R Listening Room Season Two</span>
+          </div>
+          <h2 id="rev-track-title">Midnight Vibes</h2>
+          <p class="rev-artist-by">by <span id="rev-artist-name">DJ Storm</span></p>
+        </div>
+
+        <div class="reviewer-deck-grid">
+          <!-- Audio Visualizer & Player Deck -->
+          <div class="reviewer-player glass-panel">
+            <div class="rev-visualizer-wave" id="rev-visualizer-wave">
+              <!-- Dynamically generated bars for waveform preview -->
+            </div>
+
+            <div class="rev-player-controls">
+              <button class="btn-play-large" id="rev-play-btn" onclick="toggleReviewerPlayback()">
+                <i class="fa-solid fa-play"></i>
+              </button>
+              <div class="rev-timeline-group">
+                <span class="time-label" id="rev-time-current">0:00</span>
+                <input type="range" class="player-slider" id="rev-scrub" min="0" max="100" value="0"
+                  oninput="handleReviewerScrub(this.value)">
+                <span class="time-label" id="rev-time-duration">3:14</span>
+              </div>
+              <div class="rev-volume-group">
+                <i class="fa-solid fa-volume-high volume-icon" id="rev-vol-icon"></i>
+                <input type="range" class="player-slider volume-slider" id="rev-volume" min="0" max="100" value="80"
+                  oninput="changeReviewerVolume(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <!-- Submission Metadata/Details -->
+          <div class="reviewer-meta-sidebar glass-panel">
+            <h3>Submission Details</h3>
+            <div class="meta-item">
+              <span class="meta-label">Genre:</span>
+              <span class="meta-value" id="rev-meta-genre">Afrobeats</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Submitted On:</span>
+              <span class="meta-value" id="rev-meta-date">August 20, 2026</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Status:</span>
+              <span class="meta-value text-cyan"><i class="fa-solid fa-circle-check"></i> Evaluation Ready</span>
+            </div>
+
+            <div class="meta-description-box">
+              <h4>Artist Pitch / Inspiration</h4>
+              <p id="rev-meta-desc">No description provided by the artist.</p>
+            </div>
+
+            <div class="legal-badge">
+              <i class="fa-solid fa-copyright"></i>
+              <p>All music uploaded remains 100% the property of the submitting artist. Authorized evaluation permission
+                only.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviewer-actions text-center">
+          <button class="btn btn-secondary nav-btn" data-target="success">
+            <i class="fa-solid fa-chevron-left"></i> Back to Success Page
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dummy HTML Audio Tag for playing standard license-free background music to simulate realistic playback -->
+  <audio id="local-audio-node" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-info">
+        <p>&copy; 2026 Hafrikplay Ltd. All rights reserved. Music submission system for the A&R Listening Room.</p>
+        <p class="copyright-notice">Artists retain full, undivided copyright ownership of all submitted audio files.
+          Files are encrypted and available only to authorized program reviewers.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showSupportModal(event)">Support & FAQ</a>
+        <span>&middot;</span>
+        <a href="#" onclick="showTermsModal(event)">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
